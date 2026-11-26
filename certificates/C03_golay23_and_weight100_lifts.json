@@ -1,0 +1,8 @@
+{
+  "schema_version": "EQUIANGULAR-18-20-CERT-1.0",
+  "cert_id": "C03",
+  "mode": "leech_golay_sections_and_ghw",
+  "payload": {
+    "submode": "golay23_weight_enumerator_and_table13"
+  }
+}

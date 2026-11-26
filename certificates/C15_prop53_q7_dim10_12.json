@@ -1,0 +1,10 @@
+{
+  "schema_version": "EQUIANGULAR-18-20-CERT-1.0",
+  "cert_id": "C15",
+  "mode": "conference_irrational_and_one_seventh",
+  "payload": {
+    "submode": "prop53_cosine_one_seventh_gram",
+    "num_lines": 12,
+    "expected_dim": 10
+  }
+}

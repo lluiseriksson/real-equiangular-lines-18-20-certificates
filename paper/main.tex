@@ -1,0 +1,138 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.55in,top=0.58in,bottom=0.58in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\raggedbottom
+\setlength{\columnsep}{0.20in}
+\setlength{\parskip}{1.4pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+
+\title{\vspace{-1.2em}\textbf{Exact Rational $LDL^T$ Gram Certification and Constructive Lean~4 Formalization of Real Equiangular Lines in Dimensions 18--20 and Sharp Fixed-Angle Bounds}\vspace{-0.4em}}
+\author{Lluis Eriksson\\
+\small Independent Researcher (\nolinkurl{https://github.com/lluiseriksson})\\
+\small Companion Preprint to Djaljapayan--Liao--Yu (\texttt{arXiv:2611.34855v1}) --- Unrefereed Formal-Verification Artifact\vspace{-0.6em}}
+\date{November 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Djaljapayan, Liao, and Yu (\texttt{arXiv:2611.34855v1}, Nov.~2026) determine the last three open maximum real equiangular line counts through dimension~41, proving $N(18)=57$, $N(19)=72$, and $N(20)=90$, together with explicit sharp fixed-angle intervals $N_{1/q}(d)=d+7$ ($q\ge 319$) and $N_{1/q}(d)=d+23$ ($q\ge 5599$), a quadratic-irrational conference-matrix family, and $N_{1/7}(10)=12$, $N_{1/7}(11)=13$. We provide an independent, zero-floating-point companion certification suite (\texttt{EQUIANGULAR-18-20-CERT-1.0}) comprising: (i)~18 constructive theorems in Lean~4.35.0 (0~\texttt{sorry}, 0~custom axioms, 0~\texttt{Classical.choice}); (ii)~exact rational pivoted $LDL^T$ Gram certifications of the 57-line $\mathbb{R}^{18}$ configuration (Prop.~2.3), the binary $[23,12,7]$ Golay code and nested Leech-lattice sections $276 \to 176 \to 126 \to 90$ from $\mathbb{R}^{23}$ into $\mathbb{R}^{22},\mathbb{R}^{21},\mathbb{R}^{20}$ (Sec.~4.5--4.6), the explicit $q=19$ circulant/Seidel systems of $56,57,58$ lines in $\mathbb{R}^{49},\mathbb{R}^{50},\mathbb{R}^{51}$ (Thm.~5.1), Paley conference matrices (Thm.~5.2), and the cosine-$1/7$ systems (Prop.~5.3); and (iii)~16 canonical JSON certificates and 27 unit/forgery/AST tests.
+\end{abstract}
+
+\section{Introduction and Scope}
+Since Lemmens and Seidel~\cite{LemmensSeidel1973} initiated the systematic classification of real equiangular lines $N(d)$, dimensions $18, 19, 20$ remained the sole undetermined entries for $d \le 41$, with prior upper bounds $59, 74, 94$~\cite{GreavesSyatriadi2024}. In~\cite{DjaljapayanLiaoYu2026}, Djaljapayan, Liao, and Yu close all three dimensions ($N(18)=57, N(19)=72, N(20)=90$) via paired sections in rank-24 even unimodular lattices, root-system exclusions, and generalized Hamming weights~\cite{Wei1991GHW} of the binary $[276,23,100]$ Leech evaluation code, while also establishing sharp fixed-angle intervals $N_{1/q}(d)=d+k$ ($k\in\{7,23\}$) combining repeated Seidel blocks with the Bukh--Cox coherence bound~\cite{BukhCox2020,JiangTidorYaoZhangZhao2021}.
+
+\paragraph{Scope and attribution.}
+This note is an \emph{unrefereed companion verification preprint} to~\cite{DjaljapayanLiaoYu2026}. All primary mathematical discoveries, Niemeier exclusions, and fixed-angle theorems belong exclusively to Djaljapayan, Liao, and Yu~\cite{DjaljapayanLiaoYu2026}. Our contribution is an independent, zero-floating-point audit layer: we certify the core algebraic inequalities, Golay-code weight enumerator, exact Gram matrices via exact-$\mathbb{Q}$ $LDL^T$, and integer-squaring fixed-angle bounds in Lean~4.35.0 and Python. Large-scale root-type branch searches across all 23 rooted Niemeier lattices (Sections~2.4, 3.4, 4.3 of~\cite{DjaljapayanLiaoYu2026}) lie outside our lightweight companion scope; we independently certify the closed-form lower-bound constructions, the analytical Leech/Golay obstruction, the Frobenius/orthogonal-root bounds, and all Section~5 sharp fixed-angle results.
+
+\section{Constructive Lean~4.35.0 Formalization}
+We formalize 18 core algebraic, lattice, Golay-code, generalized-Hamming-weight, Seidel-circulant, and conference-matrix lemmas in \nolinkurl{lean/Equiangular1820Cert.lean} under Lean~4.35.0 without Mathlib, audited via \texttt{\#print axioms} to depend strictly on \texttt{propext} and \texttt{Quot.sound} (0~\texttt{sorry}, 0~custom axioms, 0~\texttt{Classical.choice}, 0~warnings). Table~\ref{tab:lean} records all 18 theorem statements.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\caption{All 18 constructive Lean~4.35.0 theorems in \texttt{Equiangular1820Cert.lean} (0~\texttt{sorry}, 0~\texttt{Classical.choice}), with exact statements.}
+\label{tab:lean}
+\begin{tabular}{@{}cll@{}}
+\toprule
+\# & Lean Theorem Identifier & Exact Formalized Statement (over $\mathbb{N}$ or $\mathbb{Z}$) \\
+\midrule
+1 & \texttt{lemma13\_paired\_lattice\_norms} & $2(5-2)=6,\, 5-1=4,\, 5-2=3,\, 18+1+2=19+1+1=20+1+0=21$ ($q=5$ norms/ranks) \\
+2 & \texttt{lemma22\_dim18\_angle\_and\_rank} & $r\le 18 \wedge 57q^2 \le r(q^2+56) \implies 13q^2 \le 336 \wedge (q=5 \to 18\le r)$ \\
+3 & \texttt{sec22\_dim18\_58\_frobenius\_identity} & $58\cdot 5=290,\, 58\cdot 82=4756,\, 4756+18\cdot 256-32\cdot 290=84,\, 18\cdot 4756-290^2=1508$ \\
+4 & \texttt{lemma25\_norm1\_exclusion} & $84 < 10^2 \wedge 16+10 = 26 < 58$ ($\lambda_{\max}(F) < 26 < x^T F x$) \\
+5 & \texttt{sec222\_gram\_trace\_bound\_b} & $n\ge 1 \wedge 25n^2 \le d(n^2+24n) \implies n(25-d)\le 24d$; $B(18)=61, B(19)=76, B(20)=96$ \\
+6 & \texttt{sec23\_orthogonal\_root\_identity} & $(t-16)^2 + 4t - 4b = (t-14)^2 + 60 - 4b$ \\
+7 & \texttt{sec23\_clique\_degree\_cap} & $58\cdot 4 = 232 \wedge 4\cdot 232 < 60\cdot 18 - 84$ ($928 < 996$, Prop.~2.8 at $r=18$) \\
+8 & \texttt{sec45\_golay\_perfect\_covering} & $1+23+253+1771=2048$, $4096\cdot 2048 = 2^{23}$, $23+253 = 276$ \\
+9 & \texttt{lemma48\_dual\_min\_norm\_five\_thirds} & $y_2\ge 1 \wedge 60 y_2 N \le 36 y_2^2 \implies 5N \le 3 y_2$ ($y^2 \ge 5/3$) \\
+10 & \texttt{lemma48\_weight100\_five\_lifts} & $27k - (k-2t)^2 = 180$ for all 5 pairs $(k,t)\in\{(7,2),(8,1),(12,0),(15,0),(23,1)\}$ \\
+11 & \texttt{prop49\_min\_word\_count\_ge\_4} & $k\le 7 \wedge s\le 185 \wedge 100k + 112(7-k) \le 4s \implies k \ge 4$ \\
+12 & \texttt{prop49\_avg\_square\_contradiction} & $4\cdot 5 - 4 = 16 < 20$ (average square $16/3 < 20/3$) \\
+13 & \texttt{sec46\_nested\_leech\_sections} & $253-77=176$, $168-42=126$, $168-84+6=90$; $276-\{100,150,186\}=\{176,126,90\}$ \\
+14 & \texttt{thm51\_seed\_parameters\_and\_radicals} & $7\cdot 9=3\cdot 28-21,\, 23\cdot 55=5\cdot 276-115;\, 3162^2<10^7<3163^2,\, 5099^2<26\cdot 10^6<5100^2$ \\
+15 & \texttt{thm51\_circulant\_eigenvalue\_positivity} & $b\ge 5 \wedge t\ge 1 \wedge r<t \wedge Q+2r=bt \implies (b-4)t < Q-2r \wedge 0 < (b-4)t$ \\
+16 & \texttt{thm51\_extension\_pd\_margins} & $b\ge 10 \wedge r+1\le t \implies (b-2)t \le bt - 2r - 2$ \\
+17 & \texttt{thm52\_conference\_trace\_contradiction} & $h\ge 1 \wedge t\ge 2 \implies (2ht+1)^2 < (h+1)(4ht^2)$ (gap $4ht(t-1)-1 > 0$) \\
+18 & \texttt{prop53\_cosine\_one\_seventh\_relative\_bound} & $\lfloor 48\cdot 10/39\rfloor = 12 \wedge \lfloor 48\cdot 11/38\rfloor = 13$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Zero-Float Verifier, Exact Gram Audits, and Worked Witnesses}
+Our standalone verifier \nolinkurl{src/equiangular_18_20_verifier.py} enforces a strict zero-float invariant audited by AST inspection (zero \texttt{float} literals, zero \texttt{float()} calls, zero \texttt{/} or \texttt{/=}, zero \texttt{math}/\texttt{numpy} imports). Every Gram matrix PSD and rank check uses exact rational pivoted $LDL^T$ over $\mathbb{Q}$, and every irrational threshold $\lfloor L_k Q\rfloor$ in Theorem~5.1 is computed via exact integer binary search with squared-radical comparisons $(72Q-2n)^2 \ge 490 n^2$ ($k=7$) and $(600Q-2n)^2 \ge 13754 n^2$ ($k=23$). All 16 canonical certificates (\texttt{C01}--\texttt{C16}) pass \texttt{python -m} \nolinkurl{src.equiangular_18_20_verifier} \texttt{certificates}, and all 27 unit/forgery/AST tests pass under \texttt{pytest -q} in under $2\,\mathrm{s}$ (Table~\ref{tab:certs}).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\caption{Summary of all 16 verified \texttt{EQUIANGULAR-18-20-CERT-1.0} canonical certificates (\texttt{C01}--\texttt{C16}), with live outputs from \texttt{verify\_file}.}
+\label{tab:certs}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ID & Mode / Submode & Verified Instance & Exact Certified Metrics \\
+\midrule
+\texttt{C01} & M1a Prop.~2.3 & 57 lines in $\mathbb{R}^{18}$ ($45\ K_{10} + 12\ K_4$) & $57\times 57$ Gram ($\mathrm{diag}=5,\ \mathrm{off}=\pm 1$), PSD, exact rank $18$, nullity $39$ \\
+\texttt{C02} & M1b Dim-18 Exc. & 58-line Frobenius & $\mathrm{tr}F=290$, $\mathrm{tr}F^2=4756$, $\|F-16I\|_F^2=84$, $B\le 232$ (Prop.~2.8) \\
+\texttt{C03} & M2a Golay $G_{23}$ & Cyclic $g(x)=\mathrm{0xAE3}$ & $4096$ words, $253$ heptads, $\lambda=(253,77,21,5,1)$, 5/5 weight-100 lifts \\
+\texttt{C04} & M2b Leech $V_{22}$ & Heptads avoiding $a$ & $176\times 176$ Gram ($|H_1\cap H_2|-2\in\{\pm 1\}$), PSD, exact rank $22$ \\
+\texttt{C05} & M2b Leech $V_{21}$ & $|H\cap O|=2,\ a\notin H$ & $126\times 126$ Gram, PSD, exact rank $21$, $d_2(C)=150$ \\
+\texttt{C06} & M2b Leech $V_{20}$ & $|H\cap O|=2,\ a,b\notin H$ & $90\times 90$ Gram, PSD, exact rank $20$, nullity $70$, $d_3(C)=186$ \\
+\texttt{C07} & M3a Thm.~5.1 & $q=19,\ k=7$ & $t=2,\ r=0,\ [d_-,d_+]=[49,51]$ (len $3$, $N_{1/19}(d)=d+7$) \\
+\texttt{C08} & M3a Thm.~5.1 & $q=111,\ k=23$ & $t=2,\ r=0,\ [d_-,d_+]=[529,539]$ (len $11$, $N_{1/111}(d)=d+23$) \\
+\texttt{C09} & M3a Thm.~5.1 & $q=321,\ k=7$ & $t=34,\ r=9,\ [d_-,d_+]=[945,952]$ (len $8$) \\
+\texttt{C10} & M3a Thm.~5.1 & $q=5601,\ k=23$ & $t=102,\ r=55,\ [d_-,d_+]=[28129,28155]$ (len $27$) \\
+\texttt{C11} & M3b Thm.~5.1 Gram & $q=19,\ u=0$ ($56$ lines) & $56\times 56$ Gram ($\mathrm{diag}=19,\ \mathrm{off}=\pm 1$), PSD, exact rank $49$ \\
+\texttt{C12} & M3b Thm.~5.1 Gram & $q=19,\ u=2$ ($58$ lines) & $58\times 58$ Gram ($\mathrm{diag}=19,\ \mathrm{off}=\pm 1$), PSD, exact rank $51$ \\
+\texttt{C13} & M4a Thm.~5.2 Paley & $p=5\ (m=6),\ t=2$ & Symmetric $C^2=5I_6$, $N_{1/(1+2\sqrt{5})}(9)=12$, trace gap $+23$ \\
+\texttt{C14} & M4a Thm.~5.2 Paley & $p=13\ (m=14),\ t=2$ & Symmetric $C^2=13I_{14}$, $N_{1/(1+2\sqrt{13})}(21)=28$, trace gap $+55$ \\
+\texttt{C15} & M4b Prop.~5.3 & $q=7,\ d=10,\ n=12$ & $8I_{12}-2\,\mathrm{diag}(J_4,J_4,J_4)+J_{12}$: PSD, exact rank $10$, rel.~cap $12$ \\
+\texttt{C16} & M4b Prop.~5.3 & $q=7,\ d=11,\ n=13$ & $8I_{13}-2\,\mathrm{diag}(J_4,J_4,J_4,J_1)+J_{13}$: PSD, exact rank $11$, rel.~cap $13$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig1_dim18_20_and_leech_sections.png}
+\caption{\textbf{Closing Dimensions 18--20 and Nested Leech Sections.} (a)~Exact maxima $N(18)=57, N(19)=72, N(20)=90$ versus prior upper bounds $(59,74,94)$ and the Gram trace bound. (b)~Exact partition $|V_{23-j}| + d_j(C) = 276$ verified via exact-$\mathbb{Q}$ $LDL^T$ on \texttt{C04}--\texttt{C06}.}
+\label{fig:fig1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig2_fixed_angle_intervals.png}
+\caption{\textbf{Theorem~5.1 Sharp Fixed-Angle Intervals.} Exact consecutive-dimension interval lengths $d_+ - d_- + 1$ over odd $q$ computed with zero-float squared-radical binary search for (a)~$k=7$ ($q\ge 319$, slope $\approx 0.1831$) and (b)~$k=23$ ($q\ge 5599$, slope $\approx 0.1017$), with live witnesses \texttt{C09} and \texttt{C10}.}
+\label{fig:fig2}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig3_certified_gram_and_conference.png}
+\caption{\textbf{Exact-$LDL^T$ Certified Gram Systems and Paley Conference Gaps.} (a)~Live certified exact ranks and line counts across Modes~1--4. (b)~Exact trace surplus $(h+1)(4ht^2)-(mt+1)^2 = 4(p+1)-1 > 0$ forbidding $mt+1$ lines at quadratic-irrational cosines $1/(1+2\sqrt{p})$ (Thm.~5.2).}
+\label{fig:fig3}
+\end{figure*}
+
+\paragraph{Worked Witness~1 (57 Lines in $\mathbb{R}^{18}$ and 90 Leech Axes in $\mathbb{R}^{20}$, \texttt{C01} \& \texttt{C06}).}
+In \texttt{C01}, the 45 matched-edge vectors $(p(\{i\}), p(e))$ ($i\in\mathbb{Z}/9\mathbb{Z}$, $e\in E_i$ of $K_{10}$) plus the 12 arc blocks $(p(B_{u\to v}), 0)$ of $K_4$~\cite{LinMunemasaTaniguchiYoshino2025} yield an exact integer $57\times 57$ Gram matrix with diagonal $5$ and off-diagonal $\pm 1$; exact-$\mathbb{Q}$ $LDL^T$ certifies PSD and exact rank $18$ ($\mathrm{tr}\,G = 285$, $\mathrm{tr}\,G^2 = 4617$). In \texttt{C03}--\texttt{C06}, generating all $2^{12}=4096$ words of the binary $[23,12,7]$ Golay code via $g(x)=1+x+x^5+x^6+x^7+x^9+x^{11}$ yields exact weight distribution $\{0:1, 7:253, 8:506, 11:1288, 12:1288, 15:506, 16:253, 23:1\}$ and Steiner $S(4,7,23)$ counts $(253,77,21,5,1)$. Distinct heptads $H_1,H_2$ satisfy $|H_1\cap H_2|\in\{1,3\}$, giving exact Leech-axis inner product $(q_{H_1},q_{H_2}) = |H_1\cap H_2| - 2 \in \{-1,+1\}$ (and $5$ on the diagonal). Filtering by $a\notin H$, $|H\cap O|=2$, and $b\notin H$ yields exact nested Gram matrices of sizes $176, 126, 90$ with exact-$\mathbb{Q}$ $LDL^T$ ranks $22, 21, 20$ (Fig.~\ref{fig:fig1}b).
+
+\paragraph{Worked Witness~2 ($q=19$ Sharp Interval and Paley Conference Family, \texttt{C11}--\texttt{C14}).}
+At $q=19, k=7$ ($Q=20, b=10, t=2, r=0$, so the circulant adjacency $A=0$), the $28\times 28$ seed Seidel matrix $S$ of pairs in $[8]$ yields $G = 20 I_{56} - (S+I_{28})\otimes J_2$ of exact rank $49$ (\texttt{C11}), and adjoining $u=1,2$ lines via the alternating eigenvector $z = (+1,-1,\dots)$ gives $57$ lines in $\mathbb{R}^{50}$ ($u=1$ certified in \nolinkurl{tests/test_verifier.py}) and $58$ lines in $\mathbb{R}^{51}$ ($u=2$ in \texttt{C12}, Fig.~\ref{fig:fig3}a). For $p\in\{5, 13, 17, 29\}$~\cite{Paley1933Conference}, the Paley symmetric conference matrix $C$ of order $m=p+1$ satisfies $C^2 = p I_m$ and trace contradiction gap $4(p+1)-1 \in \{23, 55, 71, 119\}$ (\texttt{C13}--\texttt{C14}, Fig.~\ref{fig:fig3}b).
+
+\section{Reproducibility and Availability}
+All source code, Lean~4 proofs, certificates, figure scripts, and SHA-256 manifest (\texttt{MANIFEST.sha256}) are archived at \nolinkurl{https://github.com/lluiseriksson/real-equiangular-lines-18-20-certificates} under MIT (code/Lean/data) and CC-BY-4.0 (manuscript/figures) licenses. Reproduction requires three commands: \texttt{(cd lean \&\& lake build)}, \texttt{python -m} \nolinkurl{src.equiangular_18_20_verifier} \texttt{certificates}, and \texttt{pytest -q}.
+
+\paragraph{AI Assistance Disclosure.}
+Google Antigravity assisted with Lean~4 proof engineering, zero-float verifier implementation, test/figure automation, and LaTeX drafting. The author verified every mathematical derivation, Lean axiom audit, certificate check, and visual figure inspection, and takes full responsibility for all contents.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

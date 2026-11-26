@@ -1,0 +1,9 @@
+{
+  "schema_version": "EQUIANGULAR-18-20-CERT-1.0",
+  "cert_id": "C06",
+  "mode": "leech_golay_sections_and_ghw",
+  "payload": {
+    "submode": "nested_leech_sections_276_176_126_90",
+    "target_dim": 20
+  }
+}

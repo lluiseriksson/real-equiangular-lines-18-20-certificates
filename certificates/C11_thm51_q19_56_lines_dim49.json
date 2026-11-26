@@ -1,0 +1,9 @@
+{
+  "schema_version": "EQUIANGULAR-18-20-CERT-1.0",
+  "cert_id": "C11",
+  "mode": "fixed_angle_intervals_and_circulants",
+  "payload": {
+    "submode": "thm51_explicit_gram_q19",
+    "extension_u": 0
+  }
+}

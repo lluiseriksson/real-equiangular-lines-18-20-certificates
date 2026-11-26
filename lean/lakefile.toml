@@ -1,0 +1,7 @@
+name = "equiangular_18_20_cert"
+version = "0.1.0"
+defaultTargets = ["Equiangular1820Cert"]
+moreLeanArgs = ["-j", "1"]
+
+[[lean_lib]]
+name = "Equiangular1820Cert"

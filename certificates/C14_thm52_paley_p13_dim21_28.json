@@ -1,0 +1,10 @@
+{
+  "schema_version": "EQUIANGULAR-18-20-CERT-1.0",
+  "cert_id": "C14",
+  "mode": "conference_irrational_and_one_seventh",
+  "payload": {
+    "submode": "thm52_paley_conference",
+    "prime_p": 13,
+    "t_copies": 2
+  }
+}

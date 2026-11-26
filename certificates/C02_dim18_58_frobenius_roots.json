@@ -1,0 +1,10 @@
+{
+  "schema_version": "EQUIANGULAR-18-20-CERT-1.0",
+  "cert_id": "C02",
+  "mode": "dim18_57_lines_construction",
+  "payload": {
+    "submode": "dim18_58_frobenius_and_roots",
+    "hypothetical_lines": 58,
+    "ambient_dim": 18
+  }
+}

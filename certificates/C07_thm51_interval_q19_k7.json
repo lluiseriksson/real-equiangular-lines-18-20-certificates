@@ -1,0 +1,14 @@
+{
+  "schema_version": "EQUIANGULAR-18-20-CERT-1.0",
+  "cert_id": "C07",
+  "mode": "fixed_angle_intervals_and_circulants",
+  "payload": {
+    "submode": "thm51_interval_arithmetic",
+    "odd_q": 19,
+    "excess_k": 7,
+    "expected_t": 2,
+    "expected_r": 0,
+    "expected_d_minus": 49,
+    "expected_d_plus": 51
+  }
+}
